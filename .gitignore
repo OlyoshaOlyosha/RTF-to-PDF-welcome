@@ -27,3 +27,6 @@ store-assets/
 research-rtf-users.md
 research-seo-playbook.md
 quality-test/
+
+# Local analysis scratch (GSC exports etc.)
+.local-analysis/

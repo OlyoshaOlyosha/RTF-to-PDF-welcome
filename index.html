@@ -64,7 +64,10 @@
       { "@type": "Question", "name": "Does it work on a Mac or Windows?", "acceptedAnswer": { "@type": "Answer", "text": "It works in Chrome and other Chromium-based browsers on any desktop system." } },
       { "@type": "Question", "name": "How do I pin the icon to the toolbar?", "acceptedAnswer": { "@type": "Answer", "text": "Click the puzzle piece in Chrome's toolbar and pin RTF to PDF; the page you see right after install walks you through it." } },
       { "@type": "Question", "name": "Is it really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. No account, no watermarks, no file limits." } },
-      { "@type": "Question", "name": "What is RTF?", "acceptedAnswer": { "@type": "Answer", "text": "Rich Text Format, a document format from the late eighties that most word processors still open. A PDF looks the same everywhere; an RTF does not. That is the whole point of converting." } }
+      { "@type": "Question", "name": "What is RTF?", "acceptedAnswer": { "@type": "Answer", "text": "Rich Text Format, a document format from the late eighties that most word processors still open. A PDF looks the same everywhere; an RTF does not. That is the whole point of converting." } },
+      { "@type": "Question", "name": "How do I open an RTF file without Microsoft Word?", "acceptedAnswer": { "@type": "Answer", "text": "LibreOffice Writer, Google Docs, Apple TextEdit and Word for the web all open RTF files for free. See every option by system, including phones." } },
+      { "@type": "Question", "name": "Why is WordPad missing from Windows 11?", "acceptedAnswer": { "@type": "Answer", "text": "Microsoft removed WordPad, the built-in RTF editor, in the Windows 11 24H2 update." } },
+      { "@type": "Question", "name": "RTF, DOC, DOCX or PDF: which one should I use?", "acceptedAnswer": { "@type": "Answer", "text": "Each format stores a document differently, so formatting survives to a different degree." } }
     ]
   }
   </script>
@@ -491,6 +494,24 @@
     }
     .footer-menu:hover a { opacity: 0.45; }
     .footer-menu a:hover { opacity: 1; color: var(--accent); }
+    /* Second nav beside the first: every guide one click from the home page */
+    .footer-navs { display: flex; gap: clamp(28px, 4vw, 56px); align-items: start; }
+    .footer-guides { display: grid; row-gap: 0; }
+    .footer-guides a {
+      font-size: var(--step-small); line-height: 1.4;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 4px; text-decoration-thickness: 1px;
+      /* 13px vertical padding keeps the hit area at 44px */
+      padding: 13px 0; width: fit-content;
+      transition: color 0.25s ease, opacity 0.25s ease;
+    }
+    .footer-guides:hover a { opacity: 0.45; }
+    .footer-guides a:hover { opacity: 1; color: var(--accent); }
+    @media (max-width: 899px) {
+      .footer-navs { flex-direction: column; gap: 24px; }
+      .footer-guides { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 28px; }
+    }
     .footer-legal {
       display: flex; gap: clamp(16px, 3vw, 28px); flex-wrap: wrap;
       font-size: var(--step-small); color: var(--muted);
@@ -755,6 +776,18 @@
           <summary>What is RTF?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <p>Rich Text Format, a document format from the late eighties that most word processors still open. A PDF looks the same everywhere; an RTF does not. That is the whole point of converting. <a href="guides/what-is-rtf.html">Read our full guide to the RTF format</a>.</p>
         </details>
+        <details class="reveal">
+          <summary>How do I open an RTF file without Microsoft Word?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>LibreOffice Writer, Google Docs, Apple TextEdit and Word for the web all open RTF files for free. <a href="guides/open-rtf-without-word.html">See every option by system</a>, including phones.</p>
+        </details>
+        <details class="reveal">
+          <summary>Why is WordPad missing from Windows 11?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Microsoft removed WordPad, the built-in RTF editor, in the Windows 11 24H2 update. Here is <a href="guides/wordpad-removed-windows-11.html">what changed and how to open RTF files now</a>.</p>
+        </details>
+        <details class="reveal">
+          <summary>RTF, DOC, DOCX or PDF: which one should I use?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Each format stores a document differently, so formatting survives to a different degree. See the <a href="guides/rtf-vs-doc-vs-docx-vs-pdf.html">full comparison of RTF, DOC, DOCX and PDF</a>.</p>
+        </details>
       </div>
     </section>
 
@@ -775,6 +808,7 @@
         <p>A free Chrome extension that turns .rtf files into PDFs entirely in your browser.</p>
         <span class="footer-mail">Questions or feedback:<br><a href="mailto:saiph.forge@gmail.com">saiph.forge@gmail.com</a></span>
       </div>
+      <div class="footer-navs">
       <nav class="footer-menu" aria-label="Footer" data-stagger>
         <a class="reveal" href="#how">How it works</a>
         <a class="reveal" href="#faq">FAQ</a>
@@ -783,6 +817,14 @@
         <a class="reveal" href="guides/">Guides</a>
         <a class="reveal" href="https://chromewebstore.google.com/detail/rtf-to-pdf/pobhkhkiocaphogjeglealncldfdcall" data-install="footer">Chrome Web Store</a>
       </nav>
+      <nav class="footer-guides" aria-label="Guides">
+        <a href="guides/what-is-rtf.html">What is an RTF file</a>
+        <a href="guides/open-rtf-without-word.html">Open RTF without Word</a>
+        <a href="guides/wordpad-removed-windows-11.html">WordPad removed from Windows 11</a>
+        <a href="guides/rtf-to-pdf-offline.html">Convert RTF to PDF offline</a>
+        <a href="guides/rtf-vs-doc-vs-docx-vs-pdf.html">RTF vs DOC vs DOCX vs PDF</a>
+      </nav>
+      </div>
     </div>
     <div class="wrap footer-legal">
       <span>© 2026 RTF to PDF, rtf2pdf.app</span>
