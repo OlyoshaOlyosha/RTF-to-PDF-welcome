@@ -12,6 +12,8 @@ dist/
 # AI project docs (local-only, never published)
 AGENTS.md
 CLAUDE.md
+.memory/
+.backup/
 tech_instructions.md
 user_instructions.md
 user_commands.md
