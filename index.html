@@ -560,7 +560,12 @@
       .footer-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
+      .topbar-inner .brand { font-size: 1rem; }
+      .topnav .topbar-cta { font-size: 0.9375rem; }
       .footer-legal { flex-direction: column; gap: 8px; }
+    }
+    @media (max-width: 374px) {
+      .topbar-inner .brand span { display: none; }
     }
   </style>
 </head>
@@ -574,7 +579,7 @@
         <span>RTF to PDF</span>
       </a>
       <nav class="topnav" aria-label="Site">
-        <a class="topbar-cta" href="#top">Download</a>
+        <a class="topbar-cta" href="https://chromewebstore.google.com/detail/rtf-to-pdf/pobhkhkiocaphogjeglealncldfdcall" data-install="top_nav">Download</a>
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
         <a href="#faq">FAQ</a>
@@ -606,7 +611,7 @@
         <h1 class="reveal">RTF to PDF, in your browser.</h1>
         <p class="sub reveal">A free Chrome extension. Nothing is uploaded: your files are converted on your own device, and the text in the PDF stays selectable and copyable.</p>
         <div class="install-row reveal">
-          <a class="button" href="https://chromewebstore.google.com/detail/rtf-to-pdf/pobhkhkiocaphogjeglealncldfdcall" data-install="hero"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" x2="12" y1="8" y2="8"/><line x1="3.95" x2="8.54" y1="6.06" y2="14"/><line x1="10.88" x2="15.46" y1="21.94" y2="14"/></svg>Add to Chrome</a>
+          <a class="button" href="https://chromewebstore.google.com/detail/rtf-to-pdf/pobhkhkiocaphogjeglealncldfdcall" data-install="hero"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" x2="12" y1="8" y2="8"/><line x1="3.95" x2="8.54" y1="6.06" y2="14"/><line x1="10.88" x2="15.46" y1="21.94" y2="14"/></svg><span>Add to Chrome</span></a>
           <span class="free-note">Free, from the Chrome Web Store.</span>
         </div>
         <ul class="fact-row reveal" aria-label="Privacy and availability">
@@ -793,7 +798,7 @@
 
     <section class="cta" aria-label="Get the extension" data-stagger>
       <p class="reveal">Install it once, and every .rtf you meet is two clicks from a PDF.</p>
-      <a class="button reveal" href="https://chromewebstore.google.com/detail/rtf-to-pdf/pobhkhkiocaphogjeglealncldfdcall" data-install="closing"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" x2="12" y1="8" y2="8"/><line x1="3.95" x2="8.54" y1="6.06" y2="14"/><line x1="10.88" x2="15.46" y1="21.94" y2="14"/></svg>Add to Chrome</a>
+      <a class="button reveal" href="https://chromewebstore.google.com/detail/rtf-to-pdf/pobhkhkiocaphogjeglealncldfdcall" data-install="closing"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" x2="12" y1="8" y2="8"/><line x1="3.95" x2="8.54" y1="6.06" y2="14"/><line x1="10.88" x2="15.46" y1="21.94" y2="14"/></svg><span>Add to Chrome</span></a>
     </section>
   </div>
   </main>
@@ -836,6 +841,16 @@
   <script>
     (function () {
       "use strict";
+
+      // Narrow desktop windows still support installation on this device.
+      if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        document.querySelector(".topbar-cta").textContent = "For desktop";
+        document.querySelectorAll(".button[data-install] span").forEach(function (label) {
+          label.textContent = "Add to Desktop";
+        });
+        document.querySelector(".free-note").textContent =
+          "Add it here. Convert files in Chrome on your computer.";
+      }
 
       // --- Theme toggle ---
       var themeBtn = document.querySelector(".theme-toggle");

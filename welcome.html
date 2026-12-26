@@ -152,6 +152,7 @@
 
     /* ===== Typography ===== */
     h1, h2.mode-title {
+      text-wrap: balance;
       margin: 0 0 12px;
       font-size: 28px;
       font-weight: 700;
@@ -170,6 +171,16 @@
     }
 
     .lead strong { color: var(--foreground); font-weight: 600; }
+
+    .install-help { text-align: center; margin-bottom: 20px; }
+    .install-help a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--foreground);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
 
     h2 {
       margin: 0 0 8px;
@@ -332,6 +343,10 @@
 <body data-mode="pin">
   <main class="page">
     
+    <p class="install-help">Haven’t installed it yet?
+      <a href="https://chromewebstore.google.com/detail/rtf-to-pdf/pobhkhkiocaphogjeglealncldfdcall">Get RTF to PDF for desktop Chrome</a>
+    </p>
+
     <!-- Mode Tabs (Always visible at the top) -->
     <div class="mode-tabs">
       <button type="button" data-switch="pin">How to pin</button>
@@ -340,7 +355,7 @@
 
     <!-- ===================== MODE 1: NOT PINNED ===================== -->
     <section class="mode mode-pin" aria-labelledby="pin-title">
-      <h1 id="pin-title">RTF to PDF is installed!</h1>
+      <h1 id="pin-title">Getting started with RTF to PDF</h1>
       <p class="lead">
         Click the <strong>puzzle piece (1)</strong> in the top-right corner of your browser.
         Then click the <strong>little pin (2)</strong> next to the extension to keep it on your toolbar.
@@ -480,7 +495,13 @@
             stopPolling(); 
             return; 
           }
-          if (!manual && reply && typeof reply.isOnToolbar === "boolean") {
+          if (reply && typeof reply.isOnToolbar === "boolean") {
+            var help = document.querySelector(".install-help");
+            if (!help.hidden) {
+              help.hidden = true;
+              document.getElementById("pin-title").textContent = "RTF to PDF is installed!";
+            }
+            if (manual) return;
             if (reply.isOnToolbar && document.body.dataset.mode === "pin" && !autoPinSent) {
               autoPinSent = true;
               if (typeof gtag === 'function') {
